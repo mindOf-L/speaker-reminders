@@ -35,6 +35,12 @@ public class EmailTemplates {
         <p style="font-size:1.25em">Un fuerte abrazo 🤗</p>
         """;
 
+    private final String reminderSpeakerTemplateEmailOnlyWhatsApp = """
+        <p style="font-size:1.25em">Hola %s 👋</p>
+        
+        <p style="font-size:1.25em">El discursante para el día %s, %s, no tiene informado el correo electrónico, prueba con el correo de WhatsApp 😀</p>
+        """;
+
     private final String reminderSpeakerNext4WeekTemplateEmail = """
         <p style="font-size:1.25em">Hola %s 👋</p>
         

@@ -43,6 +43,14 @@ public class EmailTemplate {
         );
     }
 
+    public String processEmailSpeakerOnlyWhatsApp(ScheduledTalk scheduledTalk) {
+        return emailTemplates.getReminderSpeakerTemplateEmailOnlyWhatsApp().formatted(
+            splitName(schedulingProperties.getTalksOverseer()), // talk overseer)
+            formatLongDateTalk(scheduledTalk.localDateTime()), // meeting day, format -> domingo 02/12
+            scheduledTalk.name() // speaker
+        );
+    }
+
     public String processEmailSpeakerNext4WeekTemplate(ScheduledTalk scheduledTalk) {
         return emailTemplates.getReminderSpeakerNext4WeekTemplateEmail().formatted(
             splitName(scheduledTalk.name()), // speaker
@@ -97,7 +105,7 @@ public class EmailTemplate {
 
     public String processEmailSpeakerWhatsAppTemplate(ScheduledTalk scheduledTalk) {
         return emailTemplates.getRemiderCurrentSpeakerTemplateWhatsApp().formatted(
-            schedulingProperties.getTalksOverseer(),
+            splitName(schedulingProperties.getTalksOverseer()),
             String.format("34%s", scheduledTalk.phoneNumber()).replace(" ", ""),
             encodeSkippingEmojis(processWhatsAppMessageTemplate(scheduledTalk)),
             splitName(scheduledTalk.name())
@@ -106,7 +114,7 @@ public class EmailTemplate {
 
     public String processEmailSpeakerNext4WeekWhatsAppTemplate(ScheduledTalk scheduledTalk) {
         return emailTemplates.getRemiderSpeakerNext4WeekTemplateWhatsApp().formatted(
-            schedulingProperties.getTalksOverseer(),
+            splitName(schedulingProperties.getTalksOverseer()),
             String.format("34%s", scheduledTalk.phoneNumber()).replace(" ", ""),
             encodeSkippingEmojis(processWhatsAppMessageNext4WeekTemplate(scheduledTalk)),
             splitName(scheduledTalk.name())
