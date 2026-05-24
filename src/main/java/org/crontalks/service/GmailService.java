@@ -34,7 +34,9 @@ public class GmailService {
         if (scheduledTalk.outlineNumber() >= outlineIndexOutsideOfPlanning)
             return sendSpecialOutlineEmail(scheduledTalk);
 
-        var bodyCurrentSpeaker = emailTemplate.processEmailSpeakerTemplate(scheduledTalk);
+        var bodyCurrentSpeaker = scheduledTalk.email().isBlank()
+            ? emailTemplate.processEmailSpeakerOnlyWhatsApp(scheduledTalk)
+            : emailTemplate.processEmailSpeakerTemplate(scheduledTalk);
         var bodyCurrentSpeakerWhatsApp = emailTemplate.processEmailSpeakerWhatsAppTemplate(scheduledTalk);
 
         return sendMailForScheduledTalk(
@@ -53,13 +55,15 @@ public class GmailService {
         if (scheduledTalk.outlineNumber() >= outlineIndexOutsideOfPlanning)
             return sendSpecialOutlineEmail(scheduledTalk);
 
-        var bodyCurrentSpeaker = emailTemplate.processEmailSpeakerNext4WeekTemplate(scheduledTalk);
-        var bodyCurrentSpeakerWhatsApp = emailTemplate.processEmailSpeakerNext4WeekWhatsAppTemplate(scheduledTalk);
+        var bodyNext4WeekSpeaker = scheduledTalk.email().isBlank()
+            ? emailTemplate.processEmailSpeakerOnlyWhatsApp(scheduledTalk)
+            : emailTemplate.processEmailSpeakerNext4WeekTemplate(scheduledTalk);
+        var bodyNext4WeekSpeakerWhatsApp = emailTemplate.processEmailSpeakerNext4WeekWhatsAppTemplate(scheduledTalk);
 
         return sendMailForScheduledTalk(
             scheduledTalk,
-            Messages.EMAIL_DEFAULT_NEXT_4_WEEK_SUBJECT, bodyCurrentSpeaker,
-            Messages.EMAIL_WHATSAPP_NEXT_4_WEEK_REMINDER_SUBJECT, bodyCurrentSpeakerWhatsApp
+            Messages.EMAIL_DEFAULT_NEXT_4_WEEK_SUBJECT, bodyNext4WeekSpeaker,
+            Messages.EMAIL_WHATSAPP_NEXT_4_WEEK_REMINDER_SUBJECT, bodyNext4WeekSpeakerWhatsApp
         );
     }
 
@@ -74,12 +78,15 @@ public class GmailService {
         final ScheduledTalk scheduledTalk,
         final String subject,
         final String body,
-        final String subjectWathsApp,
+        final String subjectWhatsApp,
         final String bodyEmailWhatsApp
     ) {
         try {
             log.info(Messages.EMAIL_SENDING_TO_CURRENT);
-            gmailSmtpService.sendEmail(scheduledTalk.email(), subject, body);
+            var emailAddress = scheduledTalk.email().isBlank()
+                ? schedulingProperties.getOverseerEmail()
+                : scheduledTalk.email();
+            gmailSmtpService.sendEmail(emailAddress, subject, body);
             log.info(Messages.EMAIL_SENT_TO_CURRENT);
 
             if (scheduledTalk.hasWhatsApp()) {
@@ -91,10 +98,10 @@ public class GmailService {
                     ? Messages.EMAIL_CURRENT_SPEAKER_ACTION
                     : Messages.EMAIL_NEXT_4_WEEK_SPEAKER_ACTION);
 
-                gmailSmtpService.sendEmail(schedulingProperties.getOverseerEmail(), subjectWathsApp, new String[]{schedulingProperties.getOverseerEmail()}, bodyEmailWhatsApp);
+                gmailSmtpService.sendEmail(schedulingProperties.getOverseerEmail(), subjectWhatsApp, new String[]{schedulingProperties.getOverseerEmail()}, bodyEmailWhatsApp);
                 log.info(Messages.EMAIL_SENT);
             }
-            return String.format(Messages.EMAIL_SENT_CORRECTLY_NO_CONTENT, scheduledTalk.email());
+            return String.format(Messages.EMAIL_SENT_CORRECTLY_NO_CONTENT, emailAddress);
 
         } catch (EmailRecipientNotInformedException e) {
             var bodyRecipientNotInformed = emailTemplate.emailSpeakerNotInformedTemplate(scheduledTalk);
