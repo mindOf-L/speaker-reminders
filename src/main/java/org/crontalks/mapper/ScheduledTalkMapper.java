@@ -30,7 +30,7 @@ public class ScheduledTalkMapper {
             .name(mapToString(row.get(1)))
             .congregation(mapToString(row.get(2)))
             .outlineNumber(mapToInt(row.get(3)))
-            .outlineTitle(mapToString(row.get(4)))
+            .outlineTitle(mapToString(row.get(4)).replaceAll("\\s*\\([^)]*\\)", ""))
             .phoneNumber(mapToString(row.get(5)))
             .email(mapToString(row.get(6)))
             .outlineHasImages(mapToBoolean(row.get(7)))
