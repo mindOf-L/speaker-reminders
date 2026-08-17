@@ -2,7 +2,7 @@ services:
 
   mvn-build:
     container_name: speaker-reminder-mvn-build
-    image: maven:3.9.11-eclipse-temurin-25-alpine
+    image: maven:3.9.16-eclipse-temurin-26-alpine
     volumes:
       - ${HOME}/.m2:/root/.m2
       - ./:/usr/src/app
@@ -11,7 +11,7 @@ services:
 
   api:
     container_name: speaker-reminder-api
-    image: eclipse-temurin:25-jdk-ubi10-minimal
+    image: eclipse-temurin:26-jre-alpine
     #build:
     #  context: ./
     #  dockerfile: Dockerfile
