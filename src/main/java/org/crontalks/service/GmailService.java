@@ -23,15 +23,13 @@ public class GmailService {
     private final GmailSmtpService gmailSmtpService;
     private final SpeakerService speakerService;
 
-    private final int outlineIndexOutsideOfPlanning = 900;
-
     public String sendMailCurrent() {
         var scheduledTalk = speakerService.getCurrentScheduledTalk();
 
         if (scheduledTalk == null)
             throw new RuntimeException(Messages.ERROR_GETTING_DATA_FROM_GSHEET);
 
-        if (scheduledTalk.outlineNumber() >= outlineIndexOutsideOfPlanning)
+        if (outlineNumberIsSpecial(scheduledTalk))
             return sendSpecialOutlineEmail(scheduledTalk);
 
         var bodyCurrentSpeaker = scheduledTalk.email().isBlank()
@@ -52,7 +50,7 @@ public class GmailService {
         if (scheduledTalk == null)
             throw new RuntimeException(Messages.ERROR_GETTING_DATA_FROM_GSHEET);
 
-        if (scheduledTalk.outlineNumber() >= outlineIndexOutsideOfPlanning)
+        if (outlineNumberIsSpecial(scheduledTalk))
             return sendSpecialOutlineEmail(scheduledTalk);
 
         var bodyNext4WeekSpeaker = scheduledTalk.email().isBlank()
@@ -72,6 +70,15 @@ public class GmailService {
         var bodySpecialOutlineScheduled = emailTemplate.processEmailSpecialOutlineScheduledTemplate(scheduledTalk);
         gmailSmtpService.sendEmail(schedulingProperties.getOverseerEmail(), Messages.EMAIL_SPECIAL_OUTLINE_SUBJECT, bodySpecialOutlineScheduled);
         return String.format(Messages.EMAIL_SENT_CORRECTLY_NO_CONTENT, schedulingProperties.getOverseerEmail());
+    }
+
+    private boolean outlineNumberIsSpecial(ScheduledTalk scheduledTalk) {
+        try {
+            int outlineIndexOutsideOfPlanning = 900;
+            return Integer.parseInt(scheduledTalk.outlineNumber()) >= outlineIndexOutsideOfPlanning;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     private String sendMailForScheduledTalk(

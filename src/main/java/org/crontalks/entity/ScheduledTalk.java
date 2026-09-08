@@ -9,7 +9,7 @@ public record ScheduledTalk (
     LocalDateTime localDateTime,
     String name,
     String congregation,
-    int outlineNumber,
+    String outlineNumber,
     String outlineTitle,
     String phoneNumber,
     String email,
