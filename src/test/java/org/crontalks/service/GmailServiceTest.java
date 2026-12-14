@@ -56,7 +56,7 @@ public class GmailServiceTest {
     @Test
     void sendMailCurrent_WhenSpecialOutlineNumber_ShouldSendSpecialOutlineEmail() {
         ScheduledTalk talk = ScheduledTalk.builder()
-                .outlineNumber(950)
+                .outlineNumber("950")
                 .email("speaker@example.com")
                 .build();
         when(speakerService.getCurrentScheduledTalk()).thenReturn(talk);
@@ -72,7 +72,7 @@ public class GmailServiceTest {
     @Test
     void sendMailCurrent_WhenNormalOutlineAndNoWhatsApp_ShouldSendOnlyEmail() {
         ScheduledTalk talk = ScheduledTalk.builder()
-                .outlineNumber(100)
+                .outlineNumber("100")
                 .email("speaker@example.com")
                 .hasWhatsApp(false)
                 .localDateTime(LocalDateTime.now())
@@ -91,7 +91,7 @@ public class GmailServiceTest {
     @Test
     void sendMailCurrent_WhenNormalOutlineAndHasWhatsAppAndCurrentWeek_ShouldSendEmailAndWhatsApp() {
         ScheduledTalk talk = ScheduledTalk.builder()
-                .outlineNumber(100)
+                .outlineNumber("100")
                 .email("speaker@example.com")
                 .hasWhatsApp(true)
                 .localDateTime(LocalDateTime.now())
@@ -116,7 +116,7 @@ public class GmailServiceTest {
     @Test
     void sendMailCurrent_WhenNormalOutlineAndHasWhatsAppAndDifferentWeek_ShouldSendEmailAndWhatsApp() {
         ScheduledTalk talk = ScheduledTalk.builder()
-                .outlineNumber(100)
+                .outlineNumber("100")
                 .email("speaker@example.com")
                 .hasWhatsApp(true)
                 .localDateTime(LocalDateTime.now().plusWeeks(2))
@@ -141,7 +141,7 @@ public class GmailServiceTest {
     @Test
     void sendMailCurrent_WhenEmailRecipientNotInformed_ShouldSendWarningAndThrowRuntimeException() {
         ScheduledTalk talk = ScheduledTalk.builder()
-                .outlineNumber(100)
+                .outlineNumber("100")
                 .email("speaker@example.com")
                 .hasWhatsApp(false)
                 .localDateTime(LocalDateTime.now())
@@ -163,7 +163,7 @@ public class GmailServiceTest {
     @Test
     void sendMailCurrent_WhenGenericExceptionOccurs_ShouldThrowRuntimeException() {
         ScheduledTalk talk = ScheduledTalk.builder()
-                .outlineNumber(100)
+                .outlineNumber("100")
                 .email("speaker@example.com")
                 .hasWhatsApp(false)
                 .localDateTime(LocalDateTime.now())
@@ -189,7 +189,7 @@ public class GmailServiceTest {
     @Test
     void sendMailNext4Week_WhenSpecialOutlineNumber_ShouldSendSpecialOutlineEmail() {
         ScheduledTalk talk = ScheduledTalk.builder()
-                .outlineNumber(901)
+                .outlineNumber("901")
                 .email("speaker@example.com")
                 .build();
         when(speakerService.getNext4WeekScheduledTalk()).thenReturn(talk);
@@ -205,7 +205,7 @@ public class GmailServiceTest {
     @Test
     void sendMailNext4Week_WhenNormalOutline_ShouldSendEmail() {
         ScheduledTalk talk = ScheduledTalk.builder()
-                .outlineNumber(120)
+                .outlineNumber("120")
                 .email("speaker@example.com")
                 .hasWhatsApp(false)
                 .localDateTime(LocalDateTime.now())

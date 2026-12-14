@@ -58,7 +58,7 @@ public class WhatsAppServiceTest {
             .name("Test Speaker")
             .email("speaker@example.com")
             .congregation("Test Congregation")
-            .outlineNumber(123)
+            .outlineNumber("123")
             .outlineTitle("Test Outline")
             .outlineHasImages(true)
             .localDateTime(LocalDateTime.now())

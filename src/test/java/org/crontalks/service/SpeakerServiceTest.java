@@ -60,7 +60,7 @@ public class SpeakerServiceTest {
             .name("John Doe")
             .email("john@example.com")
             .congregation("Test Congregation")
-            .outlineNumber(123)
+            .outlineNumber("123")
             .outlineTitle("Test Outline")
             .outlineHasImages(true)
             .build();
@@ -72,7 +72,7 @@ public class SpeakerServiceTest {
         assertEquals("John Doe", result.name());
         assertEquals("john@example.com", result.email());
         assertEquals("Test Congregation", result.congregation());
-        assertEquals(123, result.outlineNumber());
+        assertEquals("123", result.outlineNumber());
         assertEquals("Test Outline", result.outlineTitle());
         assertTrue(result.outlineHasImages());
     }

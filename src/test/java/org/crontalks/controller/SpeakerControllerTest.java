@@ -46,7 +46,7 @@ public class SpeakerControllerTest {
                 .localDateTime(talkDateTime)
                 .name("John Doe")
                 .congregation("Test Congregation")
-                .outlineNumber(123)
+                .outlineNumber("123")
                 .outlineTitle("Test Talk")
                 .phoneNumber("123456789")
                 .email("john.doe@example.com")
